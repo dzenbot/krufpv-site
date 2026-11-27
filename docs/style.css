@@ -1583,7 +1583,6 @@ footer {
   padding: 12px
 }
 
-.members-form input:focus-visible,
 .members-form button:focus-visible,
 .members-close:focus-visible {
   outline: 2px solid var(--ink);
@@ -1676,4 +1675,16 @@ footer {
   .members-enabled .header-socials {
     display: none
   }
+}
+
+@media(max-width:760px) {
+  .members-dialog:focus,
+  .members-dialog :is(input, button, a):focus-visible {
+    outline: none
+  }
+}
+
+.members-dialog:focus,
+.members-form input:focus-visible {
+  outline: none
 }

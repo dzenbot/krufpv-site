@@ -9,6 +9,10 @@ if (hasFeature("members")) {
   const back = form.querySelector(".members-back");
   let recovering = false;
 
+  function focusForm() {
+    dialog.focus({ preventScroll: true });
+  }
+
   function showRecovery(enabled) {
     recovering = enabled;
     dialog.querySelector("h2").textContent = enabled ? "Recover Password" : "Members Area";
@@ -47,6 +51,7 @@ if (hasFeature("members")) {
     document.querySelector(".menu-button").setAttribute("aria-expanded", "false");
     showRecovery(false);
     dialog.showModal();
+    form.querySelector("#members-email").focus({ preventScroll: true });
     // Establish the hidden state before starting the opening transition.
     dialog.getBoundingClientRect();
     dialog.classList.add("is-visible");
@@ -80,10 +85,10 @@ if (hasFeature("members")) {
   });
   help.querySelector("button:not(.members-join)").addEventListener("click", () => {
     showRecovery(true);
-    form.querySelector("#members-email").focus();
+    focusForm();
   });
   back.addEventListener("click", () => {
     showRecovery(false);
-    form.querySelector("#members-email").focus();
+    focusForm();
   });
 }
