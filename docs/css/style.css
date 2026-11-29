@@ -356,8 +356,6 @@ img {
   }
 }
 
-
-
 .steps h3,.regulations h3 {
   font: 600 36px/1 'Barlow Condensed';
   margin: 54px 0 18px;
@@ -990,7 +988,6 @@ footer {
     width: 42px
   }
 
-
   .about {
     --about-gutter: clamp(22px,6vw,96px);
     gap: 0;
@@ -1567,52 +1564,12 @@ footer {
   gap: 10px
 }
 
-.members-form label {
-  font-size: 14px;
-  font-weight: 600
-}
-
-.members-form input {
-  background: transparent;
-  border: 1px solid #a6a6a0;
-  border-radius: 0;
-  color: inherit;
-  font: inherit;
-  margin-bottom: 10px;
-  min-width: 0;
-  padding: 12px
-}
-
 .members-form button:focus-visible,
 .members-close:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px
 }
 
-.members-form .button {
-  border: 0;
-  cursor: pointer;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 4px;
-  transition: background-color .18s ease-in-out, color .18s ease-in-out
-}
-
-.members-login-icon {
-  height: 24px;
-  width: 24px;
-  object-fit: contain;
-  transition: filter .18s ease-in-out
-}
-
-.members-form .button:hover {
-  background: var(--ink);
-  color: #fff
-}
-
-.members-form .button:hover .members-login-icon {
-  filter: invert(1)
-}
 
 .members-forgot {
   background: none;
@@ -1633,10 +1590,6 @@ footer {
   gap: 4px 16px;
   justify-content: center;
   margin-top: 14px
-}
-
-.members-form [hidden] {
-  display: none
 }
 
 .members-help .members-forgot,.members-back {
@@ -1684,7 +1637,6 @@ footer {
   }
 }
 
-.members-dialog:focus,
-.members-form input:focus-visible {
+.members-dialog:focus {
   outline: none
 }

@@ -31,14 +31,14 @@ function loadStandings(section) {
       label: "2026-2027",
       name: "200G MAX Series 2026-2027",
       id: 1054,
-      file: "data/standings-2026-2027.json"
+      file: "data/200g-2027.json"
     },
     {
       yearKey: "2025",
       label: "2024-2025",
       name: "200G MAX Series 2024-2025",
       id: 1013,
-      file: "data/standings-2024-2025.json"
+      file: "data/200g-2025.json"
     }
   ];
   const qualifiers = [2026, 2025, 2024, 2023, 2022, 2020, 2019].map((year) => {
@@ -46,7 +46,7 @@ function loadStandings(section) {
       label: String(year),
       name: "MultiGP Global Qualifier " + year,
       year,
-      file: "data/global-qualifier-" + year + ".json"
+      file: "data/gq-" + year + ".json"
     };
   });
   const timeTrials = [
@@ -56,7 +56,7 @@ function loadStandings(section) {
       id: 1020,
       year: 2026,
       ctt: true,
-      file: "data/canadian-time-trial-2026.json"
+      file: "data/ctt-2026.json"
     },
     {
       label: "2025",
@@ -64,21 +64,21 @@ function loadStandings(section) {
       id: 1016,
       year: 2025,
       ctt: true,
-      file: "data/canadian-time-trial-2025.json"
+      file: "data/ctt-2025.json"
     },
     {
       label: "2023",
       name: "2023 Canadian Time Trial",
       year: 2023,
       ctt: true,
-      file: "data/canadian-time-trial-2023.json"
+      file: "data/ctt-2023.json"
     },
     {
       label: "2022",
       name: "2022 Canadian Time Trial",
       year: 2022,
       ctt: true,
-      file: "data/canadian-time-trial-2022.json"
+      file: "data/ctt-2022.json"
     }
   ];
   // Ignore responses from an earlier selection when filters change quickly.

@@ -2,7 +2,7 @@
 
 var RaceSync = (function () {
   function fetchEvents() {
-    return fetch("data/events.json", {
+    return fetch("data/mgp-events.json", {
       cache: "no-store"
     })
       .then(function (response) {

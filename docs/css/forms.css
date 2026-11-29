@@ -1,0 +1,87 @@
+/* Shared controls for member login and membership applications. */
+.club-form label,.club-form legend {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5
+}
+
+.club-form :is(input:not([type="checkbox"]), select, textarea) {
+  appearance: auto;
+  background: transparent;
+  border: 1px solid #a6a6a0;
+  border-radius: 0;
+  color: var(--ink);
+  font: 400 16px/1.5 'Inter', sans-serif;
+  min-width: 0;
+  padding: 12px;
+  width: 100%
+}
+
+.club-form textarea {
+  resize: vertical
+}
+
+.club-form select[name] {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23111315' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 22px center;
+  background-size: 22px 22px;
+  background-repeat: no-repeat;
+  padding-right: 56px
+}
+
+.club-form fieldset {
+  border: 0;
+  min-width: 0
+}
+
+.club-form legend {
+  margin-bottom: 12px
+}
+
+.club-form .check {
+  align-items: flex-start;
+  display: flex;
+  font-weight: 400;
+  gap: 10px
+}
+
+.club-form .check input {
+  accent-color: var(--ink);
+  flex: 0 0 17px;
+  height: 17px;
+  margin-top: 2px;
+  width: 17px
+}
+
+.club-form .button {
+  border: 0;
+  cursor: pointer;
+  justify-content: center;
+  gap: 12px;
+  transition: background-color .18s ease-in-out, color .18s ease-in-out
+}
+
+.club-form .button:hover {
+  background: var(--ink);
+  color: #fff
+}
+
+.club-form input:focus-visible {
+  outline: none
+}
+
+.club-form [hidden] {
+  display: none !important
+}
+
+.club-form.members-form input {
+  font: inherit;
+  margin-bottom: 10px
+}
+
+.club-form.members-form .button {
+  gap: 10px;
+  margin-top: 4px
+}

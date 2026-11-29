@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>
+      Become a KRU Member · KwadsRUs
+    </title>
+    <link rel="icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../css/style.css?v=20261129-2">
+    <link rel="stylesheet" href="../css/forms.css?v=20261129-1">
+    <link rel="stylesheet" href="application.css?v=20261129-20">
+    <script src="application.js?v=20261129-10" defer>
+    </script>
+  </head>
+  <body class="application-page">
+    <header class="application-header">
+      <a href="../?feat=[members]" aria-label="KwadsRUs home">
+        <img src="../images/chapter-logo.png" alt="KwadsRUs Racing Club">
+      </a>
+    </header>
+    <main class="application-panel" hidden>
+      <a class="members-close" href="../?feat=[members]" aria-label="Close application">
+        ×
+      </a>
+      <h1>
+        Become a KRU Member
+      </h1>
+      <p class="application-progress" aria-live="polite">
+        Step 1 of 3
+      </p>
+      <form id="application-form" class="club-form">
+        <section data-step="0" aria-labelledby="experience-title">
+          <div class="benefits">
+            <h2>
+              Membership benefits
+            </h2>
+            <ul>
+              <li>
+                Free access to our practice sessions during Spring/Summer season at our club field in Pitt Meadows.
+              </li>
+              <li>
+                Members discount to club race events.
+              </li>
+              <li>
+                Invitations to special events and member activities.
+              </li>
+              <li>
+                Members discount at participating club sponsor shops.
+              </li>
+              <li>
+                Support the club and help shape its direction by participating in Annual General Meetings (AGMs).
+              </li>
+            </ul>
+            <p>
+              Field access is subject to club rules and availability.
+            </p>
+          </div>
+          <h2 id="experience-title" tabindex="-1">
+            Your FPV experience
+          </h2>
+          <p class="form-note">
+            These questions help us tailor our support. Beginners are welcome.
+          </p>
+          <div class="fields">
+            <label>
+              How would you describe your FPV experience?
+              <select name="experience" required>
+                <option value="">
+                  Select an answer
+                </option>
+                <option>
+                  None
+                </option>
+                <option>
+                  Beginner
+                </option>
+                <option>
+                  Intermediate
+                </option>
+                <option>
+                  Experienced
+                </option>
+              </select>
+            </label>
+            <label>
+              How long have you been flying DIY FPV quads?
+              <select name="flying" required>
+                <option value="">
+                  Select an answer
+                </option>
+                <option>
+                  Not yet
+                </option>
+                <option>
+                  Less than a year
+                </option>
+                <option>
+                  1–2 years
+                </option>
+                <option>
+                  3–5 years
+                </option>
+                <option>
+                  6+ years
+                </option>
+              </select>
+            </label>
+            <label>
+              How long have you been building or maintaining DIY FPV quads?
+              <select name="building" required>
+                <option value="">
+                  Select an answer
+                </option>
+                <option>
+                  Not yet
+                </option>
+                <option>
+                  Less than a year
+                </option>
+                <option>
+                  1–2 years
+                </option>
+                <option>
+                  3–5 years
+                </option>
+                <option>
+                  6+ years
+                </option>
+              </select>
+            </label>
+            <label>
+              Have you attended an FPV race?
+              <select name="racing" required>
+                <option value="">
+                  Select an answer
+                </option>
+                <option>
+                  No
+                </option>
+                <option>
+                  As a spectator
+                </option>
+                <option>
+                  As a pilot
+                </option>
+              </select>
+            </label>
+            <label>
+              What Transport Canada pilot certificate do you hold?
+              <select name="certificate" required>
+                <option value="">
+                  Select an answer
+                </option>
+                <option>
+                  None
+                </option>
+                <option>
+                  Basic
+                </option>
+                <option>
+                  Advanced
+                </option>
+                <option>
+                  Other / Not sure
+                </option>
+              </select>
+            </label>
+            <fieldset>
+              <legend>
+                Do you have your own equipment?
+              </legend>
+              <div class="choices">
+                <label class="check">
+                  <input type="checkbox" name="equipment" value="Quad">
+                  <span>
+                    Quad
+                  </span>
+                </label>
+                <label class="check">
+                  <input type="checkbox" name="equipment" value="Radio">
+                  <span>
+                    Radio
+                  </span>
+                </label>
+                <label class="check">
+                  <input type="checkbox" name="equipment" value="Goggles">
+                  <span>
+                    Goggles
+                  </span>
+                </label>
+                <label class="check">
+                  <input type="checkbox" name="equipment" value="Simulator">
+                  <span>
+                    Simulator
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+            <label data-equipment="radio" hidden>
+              Which radio and TX module do you own?
+              <input name="radio" type="text">
+            </label>
+            <label data-equipment="goggles" hidden>
+              Which goggles do you own?
+              <input name="goggles" type="text">
+            </label>
+            <fieldset>
+              <legend>
+                What interests you?
+              </legend>
+              <div class="choices">
+                <label class="check">
+                  <input type="checkbox" name="interests" value="Learning to fly">
+                  <span>
+                    Learning to fly
+                  </span>
+                </label>
+                <label class="check">
+                  <input type="checkbox" name="interests" value="Building and repairs">
+                  <span>
+                    Building and repairs
+                  </span>
+                </label>
+                <label class="check">
+                  <input type="checkbox" name="interests" value="Racing">
+                  <span>
+                    Racing
+                  </span>
+                </label>
+                <label class="check">
+                  <input type="checkbox" name="interests" value="Practice sessions">
+                  <span>
+                    Practice sessions
+                  </span>
+                </label>
+                <label class="check">
+                  <input type="checkbox" name="interests" value="Volunteering">
+                  <span>
+                    Volunteering
+                  </span>
+                </label>
+                <label class="check">
+                  <input type="checkbox" name="interests" value="Other">
+                  <span>Other</span>
+                </label>
+              </div>
+            </fieldset>
+            <label id="other-interest" hidden>
+              What else interests you?
+              <input name="otherInterest" type="text" disabled>
+            </label>
+            <label>
+              Anything else you’d like us to know?
+              <textarea name="notes" rows="3" placeholder="Optional"></textarea>
+            </label>
+          </div>
+        </section>
+        <section data-step="1" aria-labelledby="personal-title" hidden>
+          <h2 id="personal-title" tabindex="-1">
+            About you
+          </h2>
+          <p class="form-note">
+            <strong>Your privacy matters.</strong> Your information is kept confidential and accessible only to authorized club administrators. We use it to review your application and manage your membership.
+          </p>
+          <div class="fields personal-fields">
+            <label>
+              First name
+              <input name="firstName" autocomplete="given-name" required>
+            </label>
+            <label>
+              Last name
+              <input name="lastName" autocomplete="family-name" required>
+            </label>
+            <label>
+              Date of birth
+              <input name="dob" type="date" autocomplete="bday" required>
+            </label>
+            <label>
+              Occupation
+              <input name="occupation" type="text" autocomplete="organization-title">
+            </label>
+            <label>
+              Email
+              <input name="email" type="email" autocomplete="email" required>
+            </label>
+            <label>
+              Phone number
+              <input name="phone" type="tel" autocomplete="tel" required>
+            </label>
+            <label class="city-field">
+              City
+              <input name="city" autocomplete="address-level2" required>
+            </label>
+            <label>
+              Pilot name / callsign
+              <input name="callsign">
+            </label>
+            <div class="multigp-field">
+              <label for="application-multigp">MultiGP ID or profile link</label>
+              <input id="application-multigp" name="multigp">
+              <a href="https://www.multigp.com/register/" target="_blank" rel="noopener">Create a multigp.com account</a>
+            </div>
+            <fieldset class="full-width" id="guardian-fields" hidden>
+              <legend>
+                Parent or guardian
+              </legend>
+              <p class="form-note">
+                Required for applicants under 19.
+              </p>
+              <div class="personal-fields">
+                <label>
+                  Name
+                  <input name="guardianName" autocomplete="off">
+                </label>
+                <label>
+                  Email
+                  <input name="guardianEmail" type="email" autocomplete="off">
+                </label>
+              </div>
+            </fieldset>
+          </div>
+        </section>
+        <section data-step="2" aria-labelledby="review-title" hidden>
+          <h2 id="review-title" tabindex="-1">
+            Review your application
+          </h2>
+          <dl id="application-review">
+          </dl>
+          <div class="fields agreements">
+            <label class="check">
+              <input type="checkbox" name="verified" required>
+              <span>I confirm that the information provided is correct.</span>
+            </label>
+            <label class="check">
+              <input type="checkbox" name="rules" required>
+              <span>
+                I agree to follow the <a class="rules-link" role="link" aria-disabled="true">club’s field and safety rules</a>.
+              </span>
+            </label>
+            <label class="check">
+              <input type="checkbox" name="consent" required>
+              <span>
+                I consent to KwadsRUs Racing Club collecting and using my information to review my application and manage my membership.
+              </span>
+            </label>
+          </div>
+        </section>
+        <section data-step="3" class="application-confirmation" aria-labelledby="application-thanks" hidden>
+          <h2 id="application-thanks" tabindex="-1">Thank you, FIRST_NAME!</h2>
+          <p>Thanks for your interest in joining KwadsRUs Racing Club. Your application has been submitted and will be reviewed by our club admins.</p>
+          <p>You’ll hear from us soon by email. Please don’t submit another application while you’re waiting to hear back.</p>
+        </section>
+        <div class="application-actions">
+          <button class="button" id="application-back" type="button" hidden>
+            <svg class="step-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+            Back
+          </button>
+          <button class="button" id="application-next" type="button">
+            Next
+            <svg class="step-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </button>
+          <button class="button" id="application-submit" type="submit" hidden>
+            <span class="submit-label-desktop">Submit My Application</span>
+            <span class="submit-label-mobile">Submit</span>
+          </button>
+        </div>
+        <p id="application-status" role="status">
+        </p>
+      </form>
+    </main>
+    <noscript>
+      <p class="application-unavailable">
+        Enable JavaScript to preview the membership application.
+      </p>
+    </noscript>
+  </body>
+</html>

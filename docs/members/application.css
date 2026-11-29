@@ -1,0 +1,251 @@
+.application-page {
+  background: #0b0c0d;
+  color: var(--ink);
+  min-height: 100dvh;
+  padding: 0 16px clamp(24px, 6vw, 72px)
+}
+
+.application-panel {
+  background: var(--paper);
+  margin: 0 auto;
+  max-width: 760px;
+  padding: clamp(40px, 7vw, 72px);
+  position: relative
+}
+
+.application-header {
+  align-items: center;
+  display: flex;
+  height: 82px;
+  margin: 0 calc(clamp(22px, 5vw, 72px) - 16px) 36px
+}
+
+.application-header a {
+  display: inline-block
+}
+
+.application-header img {
+  display: block;
+  height: auto;
+  width: clamp(190px, 19vw, 270px)
+}
+
+@media(max-width:760px) {
+  .application-page {
+    padding-top: 0;
+    padding-bottom: 56px
+  }
+
+  .application-header {
+    height: 68px;
+    justify-content: flex-start;
+    margin: 0 calc(clamp(22px, 5vw, 72px) - 16px) 28px
+  }
+
+  .application-header img {
+    width: min(210px, 65vw)
+  }
+}
+
+.application-panel h1 {
+  font: 700 clamp(38px, 6vw, 54px)/1 'Barlow Condensed';
+  margin-bottom: 18px;
+  text-transform: uppercase
+}
+
+.application-panel h2 {
+  font: 600 28px/1.2 'Barlow Condensed';
+  margin-bottom: 16px
+}
+
+.application-progress {
+  border-bottom: 1px solid var(--line);
+  color: #656969;
+  font-size: 14px;
+  margin-bottom: 32px;
+  padding-bottom: 24px
+}
+
+.benefits {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+  padding-bottom: 28px
+}
+
+.benefits ul {
+  padding-left: 20px
+}
+
+.benefits li {
+  font-size: 15px;
+  line-height: 1.65;
+  margin-bottom: 8px
+}
+
+.benefits p,.form-note,
+
+.form-note {
+  font-weight: 400;
+  margin-bottom: 18px
+}
+
+.fields {
+  display: grid;
+  gap: 24px
+}
+
+.application-panel label:not(.check) {
+  align-content: start;
+  display: grid;
+  gap: 10px
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px
+}
+
+.personal-fields {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr))
+}
+
+.full-width {
+  grid-column: 1 / -1
+}
+
+.application-actions {
+  align-items: center;
+  display: flex;
+  gap: 24px;
+  margin-top: 40px
+}
+
+.application-actions .button {
+  flex: 1
+}
+
+#application-form:has([data-step="2"]:not([hidden])) .application-actions {
+  margin-top: 64px
+}
+
+.step-chevron {
+  fill: none;
+  flex: 0 0 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+  width: 18px
+}
+
+#application-review {
+  display: grid;
+  font-size: 14px;
+  gap: 8px 24px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin: 24px 0 32px;
+  overflow-wrap: anywhere
+}
+
+#application-review dt {
+  font-weight: 600
+}
+
+#application-review dd {
+  margin-bottom: 12px;
+  white-space: pre-wrap
+}
+
+#application-status {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: 20px
+}
+
+.application-panel[hidden] {
+  display: none
+}
+
+.application-unavailable {
+  color: var(--paper);
+  text-align: center
+}
+
+@media(max-width:520px) {
+  .personal-fields {
+    grid-template-columns: minmax(0, 1fr)
+  }
+
+  .application-panel {
+    padding: 48px 24px 32px
+  }
+
+  #application-review {
+    grid-template-columns: minmax(0, 1fr)
+  }
+}
+
+.multigp-field {
+  align-content: start;
+  display: grid;
+  gap: 10px
+}
+
+.city-field {
+  grid-column: 1
+}
+
+.city-field + label {
+  grid-column: 1
+}
+
+.multigp-field a {
+  font-size: 12px;
+  justify-self: end;
+  text-align: right;
+  text-decoration: underline;
+  text-underline-offset: 3px
+}
+
+.multigp-field a:hover {
+  background: var(--ink);
+  color: #fff
+}
+
+.application-panel input:not([type="checkbox"]),
+.application-panel select[name] {
+  height: 50px
+}
+
+.rules-link {
+  text-decoration: underline;
+  text-underline-offset: 3px
+}
+
+.application-confirmation p {
+  line-height: 1.8;
+  margin-top: 40px
+}
+
+.application-confirmation {
+  padding-top: 32px;
+  padding-bottom: 40px
+}
+
+.submit-label-mobile {
+  display: none
+}
+
+@media(max-width:760px) {
+  .submit-label-desktop {
+    display: none
+  }
+
+  .submit-label-mobile {
+    display: inline
+  }
+}

@@ -24,8 +24,7 @@ if (hasFeature("members")) {
     back.hidden = !enabled;
     form.querySelector(".members-submit-label").textContent = enabled
       ? "Submit"
-      : "Login with MultiGP";
-    form.querySelector(".members-login-icon").hidden = enabled;
+      : "Login";
     status.textContent = "";
   }
 
@@ -82,6 +81,11 @@ if (hasFeature("members")) {
     status.textContent = recovering
       ? "Password recovery will be available when member login launches."
       : "Member login is coming soon.";
+  });
+  help.querySelector(".members-join").addEventListener("click", () => {
+    const url = new URL("members/application.html", window.location.href);
+    url.search = window.location.search;
+    window.location.assign(url);
   });
   help.querySelector("button:not(.members-join)").addEventListener("click", () => {
     showRecovery(true);

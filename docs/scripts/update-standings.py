@@ -82,8 +82,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline", action="store_true", help="Reset the active series without change indicators")
     args = parser.parse_args()
-    refresh(1013, "docs/data/standings-2024-2025.json", archive=True)
-    refresh(1054, "docs/data/standings-2026-2027.json", baseline=args.baseline)
+    refresh(1013, "docs/data/200g-2025.json", archive=True)
+    refresh(1054, "docs/data/200g-2027.json", baseline=args.baseline)
 
 
 if __name__ == "__main__":

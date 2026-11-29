@@ -10,14 +10,15 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="KwadsRUs Racing Club">
     <meta property="og:description" content="FPV drone racing in Metro Vancouver. Come fly with us.">
-    <link rel="stylesheet" href="style.css?v=20261127-16">
-    <link rel="stylesheet" href="events-ui.css?v=20261122-3">
+    <link rel="stylesheet" href="css/style.css?v=20261129-2">
+    <link rel="stylesheet" href="css/forms.css?v=20261129-1">
+    <link rel="stylesheet" href="css/events-ui.css?v=20261122-3">
     <link rel="manifest" href="/site.webmanifest">
     <link rel="icon" href="favicon.ico">
     <title>
       KwadsRUs Racing Club
     </title>
-    <script src="analytics.js?v=20261123-readable"></script>
+    <script src="js/analytics.js?v=20261123-readable"></script>
     <script>
       const raceId = new URLSearchParams(window.location.search).get("race");
 
@@ -390,14 +391,13 @@
     <dialog class="members-dialog" aria-labelledby="members-title" tabindex="-1">
       <button class="members-close" type="button" aria-label="Close members area">×</button>
       <h2 id="members-title">Members Area</h2>
-      <form class="members-form">
+      <form class="members-form club-form">
         <label for="members-email">Email</label>
         <input id="members-email" name="email" type="email" autocomplete="username" required>
         <label for="members-password">Password</label>
         <input id="members-password" name="password" type="password" autocomplete="current-password" required>
         <button class="button" type="submit">
-          <img class="members-login-icon" src="images/apple-touch-icon.png" alt="">
-          <span class="members-submit-label">Login with MultiGP</span>
+          <span class="members-submit-label">Login</span>
         </button>
         <div class="members-help">
           <button class="members-forgot members-join" type="button"><svg class="members-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M5 16c0-3 6-3 6 0M15 9h4m-4 4h4m-4 4h2"/></svg>Become a Member</button>
@@ -407,16 +407,16 @@
         <p class="members-status" role="status"></p>
       </form>
     </dialog>
-    <script src="features.js?v=20261127-1"></script>
-    <script src="members.js?v=20261127-10"></script>
-    <script src="ui.js?v=20261123-readable">
+    <script src="js/features.js?v=20261127-1"></script>
+    <script src="js/members.js?v=20261129-1"></script>
+    <script src="js/ui.js?v=20261129-background">
     </script>
-    <script src="standings.js?v=20261126-5"></script>
-    <script src="nav.js?v=20261127-2">
+    <script src="js/standings.js?v=20261129-paths2"></script>
+    <script src="js/nav.js?v=20261127-2">
     </script>
-    <script src="events-sync.js?v=20261123-readable">
+    <script src="js/events-sync.js?v=20261129-paths">
     </script>
-    <script src="events-ui.js?v=20261123-readable">
+    <script src="js/events-ui.js?v=20261123-readable">
     </script>
   </body>
 </html>
