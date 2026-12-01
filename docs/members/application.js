@@ -24,7 +24,7 @@ function toggleField(container, enabled) {
 function updateEquipment() {
   const equipment = new FormData(form).getAll("equipment");
   toggleField(form.querySelector('[data-equipment="radio"]'),
-    equipment.includes("Radio") || equipment.includes("Simulator"));
+    equipment.includes("Radio"));
   toggleField(form.querySelector('[data-equipment="goggles"]'), equipment.includes("Goggles"));
   form.elements.radio.required = equipment.includes("Radio");
   form.elements.goggles.required = equipment.includes("Goggles");
