@@ -1,8 +1,8 @@
 // ui.js - UI utility functions
 
-const BACKGROUND_DIRECTORY = "images/background/";
+const BACKGROUND_DIRECTORY = "img/background/";
 const BACKGROUND_API =
-  "https://api.github.com/repos/dzenbot/krufpv-site/contents/docs/images/background?ref=main";
+  "https://api.github.com/repos/dzenbot/krufpv-site/contents/docs/img/background?ref=main";
 const IMAGE_FILE_PATTERN = /\.(avif|gif|jpe?g|png|webp)$/i;
 let lightboxImages = [];
 let lightboxIndex = 0;
@@ -273,13 +273,13 @@ async function initializeRandomBackground() {
       requestAnimationFrame(() => heroBackground.classList.add("is-loaded"));
     });
     image.addEventListener("error", () => {
-      heroBackground.style.setProperty("--hero-image", `url("${new URL("images/background/background4.jpg", document.baseURI).href}")`);
+      heroBackground.style.setProperty("--hero-image", `url("${new URL("img/background/background4.jpg", document.baseURI).href}")`);
       requestAnimationFrame(() => heroBackground.classList.add("is-loaded"));
     });
     image.src = selectedBackground;
   } catch (error) {
     console.warn("Using fallback hero background:", error);
-    heroBackground.style.setProperty("--hero-image", `url("${new URL("images/background/background4.jpg", document.baseURI).href}")`);
+    heroBackground.style.setProperty("--hero-image", `url("${new URL("img/background/background4.jpg", document.baseURI).href}")`);
     requestAnimationFrame(() => heroBackground.classList.add("is-loaded"));
     const galleryLoading = document.querySelector(".gallery-loading");
     if (galleryLoading) {

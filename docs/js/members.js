@@ -22,9 +22,7 @@ if (hasFeature("members")) {
     password.value = "";
     help.hidden = enabled;
     back.hidden = !enabled;
-    form.querySelector(".members-submit-label").textContent = enabled
-      ? "Submit"
-      : "Login";
+    form.querySelector(".members-submit-label").textContent = enabled ? "Submit" : "Login";
     status.textContent = "";
   }
 
@@ -61,8 +59,10 @@ if (hasFeature("members")) {
   dialog.addEventListener("click", (event) => {
     const bounds = dialog.getBoundingClientRect();
     if (
-      event.clientX < bounds.left || event.clientX > bounds.right ||
-      event.clientY < bounds.top || event.clientY > bounds.bottom
+      event.clientX < bounds.left ||
+      event.clientX > bounds.right ||
+      event.clientY < bounds.top ||
+      event.clientY > bounds.bottom
     ) {
       closeDialog();
     }
@@ -75,15 +75,32 @@ if (hasFeature("members")) {
     document.body.classList.remove("members-open");
   });
 
+  // Dev login opens the fictional members area without authenticating.
+  const devMode = new URLSearchParams(window.location.search).get("dev") === "true";
+  if (devMode) {
+    form.noValidate = true;
+  }
+
   // UI preview only: credentials are never sent or stored.
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (devMode && !recovering) {
+      try {
+        const { recordLogin } = await import("../portal/api.js");
+        await recordLogin();
+      } catch {
+        status.textContent = "Unable to open the portal. Please try again.";
+        return;
+      }
+      window.location.assign("portal/index.html?dev=true");
+      return;
+    }
     status.textContent = recovering
       ? "Password recovery will be available when member login launches."
       : "Member login is coming soon.";
   });
   help.querySelector(".members-join").addEventListener("click", () => {
-    const url = new URL("members/application.html", window.location.href);
+    const url = new URL("portal/application.html", window.location.href);
     url.search = window.location.search;
     window.location.assign(url);
   });

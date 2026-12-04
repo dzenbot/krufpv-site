@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Calendar · KwadsRUs Members</title>
+    <link rel="icon" href="../favicon.ico" />
+    <link rel="stylesheet" href="../css/style.css?v=20261201" />
+    <link rel="stylesheet" href="../css/forms.css?v=20261201" />
+    <link rel="stylesheet" href="portal.css?v=20261204-directory-sort" />
+    <script type="module" src="portal.js?v=20261204-access-default"></script>
+  </head>
+  <body class="portal-page" data-view="calendar">
+    <header class="site-header">
+      <a
+        class="wordmark"
+        href="index.html"
+        data-page="index"
+        aria-label="KwadsRUs dashboard"
+        ><img src="../img/chapter-logo.png" alt="KwadsRUs Racing Club"
+      /></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="portal-nav">
+        <span></span><span></span><span></span><span class="sr-only">Menu</span>
+      </button>
+      <nav id="portal-nav" aria-label="Members navigation">
+        <a class="nav-link" href="index.html" data-page="index">Dashboard</a>
+        <a class="nav-link" href="calendar.html" data-page="calendar">Calendar</a>
+        <a class="nav-link" href="profile.html" data-page="profile">Profile</a>
+        <a class="nav-link" href="members.html" data-page="members" hidden>Members</a>
+        <div class="members-nav">
+          <a class="members-trigger" href="../?feat=[members]&dev=true">Home</a>
+        </div>
+      </nav>
+    </header>
+    <script src="nav-init.js?v=20261202-menu-order"></script>
+    <main class="portal-main">
+      <div id="portal-content"></div>
+      <footer class="preview-bar" aria-label="Prototype controls">
+        <label
+          >Preview as
+          <select id="preview-role">
+            <option value="guest">Guest</option>
+            <option value="member">Member</option>
+            <option value="admin">Admin</option>
+            <option value="owner">Owner</option>
+          </select></label
+        >
+        <button class="text-action preview-reset" id="reset-preview" type="button">Reset Content</button>
+      </footer>
+    </main>
+    <dialog class="portal-dialog" aria-labelledby="dialog-title">
+      <button class="members-close" type="button" aria-label="Close dialog">×</button>
+      <div id="dialog-content"></div>
+    </dialog>
+    <p class="portal-toast" role="status" hidden></p>
+  </body>
+</html>
