@@ -67,11 +67,13 @@ const canEditProfile = (user) =>
 const hours = (event) => (minutes(event.end) - minutes(event.start)) / 60;
 const occupied = (event) => ["approved", "pending"].includes(event.status);
 const prettyDate = (value) =>
-  new Date(value + "T12:00:00").toLocaleDateString("en-CA", {
-    month: "short",
-    day: "numeric",
-    year: "numeric"
-  });
+  !value
+    ? "—"
+    : new Date(value + "T12:00:00").toLocaleDateString("en-CA", {
+        month: "short",
+        day: "numeric",
+        year: "numeric"
+      });
 function eventDate(value) {
   return new Date(`${value}T12:00:00`).toLocaleDateString("en-CA", {
     weekday: "long",
@@ -158,7 +160,7 @@ function memberStatus(user) {
 }
 // Pending slots remain reserved without exposing request details to other users.
 function limitedEventDetails(event) {
-  return event.status === "pending" && !admin() && event.owner !== currentUser().id;
+  return event.status === "pending" && !can("bookings") && event.owner !== currentUser().id;
 }
 function eventTitle(event) {
   return limitedEventDetails(event) ? "Pending booking" : event.name;
@@ -182,25 +184,28 @@ function dashboard() {
     .filter(
       (event) =>
         (event.status === "approved" ||
-          (event.status === "pending" && (admin() || event.owner === user.id)) ||
+          (event.status === "pending" && (can("bookings") || event.owner === user.id)) ||
           (event.status === "unapproved" && can("bookings"))) &&
         event.date >= dateKey(new Date())
     )
     .sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
-  const expired = user.expires < dateKey(new Date());
+  const expired = Boolean(user.expires && user.expires < dateKey(new Date()));
   const promoCode = user.pilot && user.multigpId ? `${user.pilot}${user.multigpId}` : "—";
   const card =
     user.type === "member"
       ? `<article class="membership-card"><div class="card-top"><span class="card-label">Membership card</span></div><img class="card-symbol" src="../img/chapter-headshot.png" alt=""><h2>${escape(fullName(user))}</h2><p class="pilot-call">${escape(user.pilot || (user.isOwner ? "Owner" : "Club member"))}</p><div class="card-dates"><span>Member since<strong>${prettyDate(user.joined)}</strong></span><span><span class="${expired ? "card-expired" : ""}">${expired ? "Expired on" : "Expires"}</span><strong>${prettyDate(user.expires)}</strong>${expired ? '<button class="text-action card-renew" data-action="renew">Renew membership here</button>' : ""}</span></div><div class="card-promo">MultiGP Promo Code<strong>${escape(promoCode)}</strong></div></article>`
-      : `<article class="membership-card"><span>KWADSRUS · FIELD ACCESS</span><h2>${escape(fullName(user))}</h2><p>Guest account</p>${badge(hasPermission(user, "rentalBookings") ? "enabled" : "disabled")}<p>Your rental pricing: <strong>${escape(describePricing(accountPricing(user)))}</strong></p></article>`;
+      : `<article class="membership-card guest-access-card"><div class="card-top"><span class="card-label">Guest Access Card</span></div><h2>${escape(fullName(user))}</h2><p class="pilot-call">${escape(user.companyName || user.legalCompanyName || "")}</p><div class="card-dates"><span>Rental price<strong>${escape(describePricing(accountPricing(user)))}</strong></span></div></article>`;
   content.innerHTML =
     heading(
       admin() ? "Dashboard" : `Welcome back, ${escape(user.firstName)}.`,
       "Your club, your flying, your next session."
     ) +
     `<div class="dashboard-grid"><div class="dashboard-checklist">${hasPermission(user, "waiverRequired") && !user.waiver ? `<article class="portal-card"><div class="card-top"><h2>Liability Waiver</h2>${badge(user.waiver ? "signed" : "required")}</div><p>${user.waiver ? '<button class="text-action inline-action" data-action="waiver">View your signed waiver</button> on file.' : '<button class="text-action inline-action" data-action="waiver">Review and Sign</button> before using the club field.'}</p></article>` : ""}${hasPermission(user, "rpasRequired") && !(user.rpas?.type && user.rpas?.issueDate && user.rpas?.accountNumber) ? `<article class="portal-card"><div class="card-top"><h2>RPAS Certification</h2>${badge(user.rpas ? "provided" : "required")}</div><p><button class="text-action inline-action" data-rpas-user="${user.id}">${user.rpas ? "View certificate details" : "Upload your certificate"}</button> from Transport Canada.</p></article>` : ""}${hasPermission(user, "multigpRequired") && !user.multigp ? `<article class="portal-card"><div class="card-top"><h2>MultiGP Integration</h2>${badge(user.multigp ? "connected" : "required")}</div><p>${user.multigp ? `<button class="text-action inline-action" data-action="connect">Manage your MultiGP account</button> · ${escape(user.multigp)}` : '<button class="text-action inline-action" data-action="connect">Connect with MultiGP</button> to complete your membership.'}</p></article>` : ""}</div>${card}</div><div class="portal-section-title"><h2>Coming up</h2><a href="calendar.html?dev=true">View calendar</a></div>${eventList(upcoming.slice(0, 5))}`;
-  if (admin()) {
-    content.innerHTML += `<div class="portal-section-title"><h2>Pending booking requests</h2></div>${eventList(state.events.filter((event) => event.status === "pending" || (can("bookings") && event.status === "unapproved")))}<div class="portal-section-title"><h2>Membership applications</h2><a href="members.html?dev=true">Review members</a></div>${memberRows(state.users.filter((person) => person.status === "pending"))}`;
+  if (can("bookings")) {
+    content.innerHTML += `<div class="portal-section-title"><h2>Pending booking requests</h2></div>${eventList(state.events.filter((event) => ["pending", "unapproved"].includes(event.status)))}`;
+  }
+  if (can("applications") && can("viewProfiles")) {
+    content.innerHTML += `<div class="portal-section-title"><h2>Membership applications</h2>${hasPermission(user, "directory") ? '<a href="members.html?dev=true">Review members</a>' : ""}</div>${memberRows(state.users.filter((person) => person.status === "pending"))}`;
   }
 }
 
@@ -232,7 +237,7 @@ function userDirectory(users) {
           const paid = membershipPaid(user);
           return `<tr ${canOpenProfile ? `data-member-row="${user.id}"` : ""}>
         <td>${canOpenProfile ? `<button class="directory-user" data-member="${user.id}">` : '<div class="directory-user">'}${avatar(user)}<span class="member-identity"><strong>${escape(fullName(user))}${user.pilot || user.companyName || user.legalCompanyName ? `<span class="directory-alias"> · ${escape(user.pilot || user.companyName || user.legalCompanyName)}</span>` : ""}</strong><small>${escape([user.companyRole, userType(user)].filter(Boolean).join(" · "))}</small></span>${canOpenProfile ? "</button>" : "</div>"}</td>
-        ${admin() ? `<td class="directory-rpas">${requirementMark(Boolean(user.rpas?.type && user.rpas?.issueDate && user.rpas?.accountNumber), hasPermission(user, "rpasRequired"))}</td><td>${requirementMark(user.waiver, true)}</td><td>${requirementMark(paid, isMember || feesWaived)}</td><td class="directory-last-login">${lastLogin(user)}</td>` : ""}
+        ${admin() ? `<td class="directory-rpas">${requirementMark(Boolean(user.rpas?.type && user.rpas?.issueDate && user.rpas?.accountNumber), hasPermission(user, "rpasRequired"))}</td><td>${requirementMark(user.waiver, hasPermission(user, "waiverRequired"))}</td><td>${requirementMark(paid, isMember || feesWaived)}</td><td class="directory-last-login">${lastLogin(user)}</td>` : ""}
         ${admin() ? `<td class="directory-status">${badge(memberStatus(user))}</td>` : ""}
       </tr>`;
         })
@@ -407,7 +412,7 @@ function profile(user = selectedProfileUser()) {
     user.type === "member" &&
     user.status === "active" &&
     user.expires >= dateKey(new Date()) &&
-    (user.membershipPaid !== false || hasPermission(user, "membershipFeeWaived"));
+    membershipPaid(user);
   const completedMark = (complete) => (complete ? requirementMark(true) : "");
   const rpasComplete = Boolean(user.rpas?.type && user.rpas?.issueDate && user.rpas?.accountNumber);
   const membership = `
@@ -417,7 +422,7 @@ function profile(user = selectedProfileUser()) {
       <h3>Membership</h3>
       <p class="overview-detail membership-dates">${completedMark(membershipComplete)}${
         user.type === "member"
-          ? `Renewed ${user.membershipRenewedAt ? prettyDate(user.membershipRenewedAt) : "—"} · ${user.expires < dateKey(new Date()) ? "Expired" : "Expires"} ${prettyDate(user.expires)}`
+          ? `Renewed ${user.membershipRenewedAt ? prettyDate(user.membershipRenewedAt) : "—"} · ${user.expires && user.expires < dateKey(new Date()) ? "Expired" : "Expires"} ${prettyDate(user.expires)}`
           : "Guest account · No club membership"
       }</p>
       ${user.type === "member" && !hasPermission(user, "membershipFeeWaived") ? `<button class="text-action" data-membership-invoice="${user.id}">View invoice</button>` : ""}
@@ -588,8 +593,8 @@ function profile(user = selectedProfileUser()) {
     ? `<button class="avatar-upload" type="button" data-upload-avatar aria-label="Change profile photo" title="Change profile photo">${avatar(user)}</button>`
     : avatar(user);
   const accountActions =
-    own || ownerControls
-      ? `<div class="profile-account-actions"><button class="compact-button" data-action="change-password">Change Password</button>${can("roles") && !user.isOwner && user.status !== "pending" && !user.applicationRejected ? `<button class="compact-button" data-change-role="${user.id}">Change Role</button>` : ""}${own ? '<button class="compact-button" data-action="sign-out">Sign Out</button>' : ""}</div>`
+    own || ownerControls || can("roles")
+      ? `<div class="profile-account-actions">${own || ownerControls ? '<button class="compact-button" data-action="change-password">Change Password</button>' : ""}${can("roles") && !user.isOwner && user.status !== "pending" && !user.applicationRejected ? `<button class="compact-button" data-change-role="${user.id}">Change Role</button>` : ""}${own ? '<button class="compact-button" data-action="sign-out">Sign Out</button>' : ""}</div>`
       : badge(memberStatus(user));
   const details = `<div class="profile-intro"><div class="profile-photo">${profileAvatar}${photoControls}</div><div><h2>${escape(fullName(user))}</h2><p>${escape(userType(user))}</p></div><div class="profile-account-status">${accountActions}${isAdmin ? `<p class="profile-last-login"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3v4c0 3 3 4 5 5-2 1-5 2-5 5v4M17 3v4c0 3-3 4-5 5 2 1 5 2 5 5v4"/></svg><span>Last login: ${lastLogin(user)}</span></p>` : ""}</div></div>
     ${tabs.includes("Rentals") ? "" : rentalAccessNotice}
@@ -735,7 +740,9 @@ function calendarSettings(editId = null) {
 function calendar() {
   const label = calendarDate.toLocaleDateString("en-CA", { month: "long", year: "numeric" });
   const query = calendarSearch.trim().toLowerCase();
-  const canBook = admin() ? can("events") : hasPermission(currentUser(), "rentalBookings");
+  const canBook =
+    currentUser().status === "active" &&
+    (admin() ? can("events") : hasPermission(currentUser(), "rentalBookings"));
   const results = query
     ? eventList(
         state.events
@@ -889,7 +896,8 @@ function bookingForm(date = "", start = "", booking = null) {
     return toast("Event creation is not enabled for your account.");
   if (
     !admin() &&
-    (currentUser().status !== "active" || !hasPermission(currentUser(), "rentalBookings"))
+    (currentUser().status !== "active" ||
+      (!booking && !hasPermission(currentUser(), "rentalBookings")))
   )
     return toast("Rental access must be enabled by an administrator.");
   const end = start
@@ -1125,7 +1133,7 @@ function showEvent(id) {
   );
   openDialog(
     event.name,
-    `${event.owner !== currentUser().id ? `<p class="booking-renter">Submitted by ${user && financial ? `<a class="text-action inline-action" href="${escape(profileUrl.href)}">${escape(renterName)}</a>` : escape(renterName)}</p>` : ""}
+    `${event.owner !== currentUser().id ? `<p class="booking-renter">Submitted by ${user && can("viewProfiles") ? `<a class="text-action inline-action" href="${escape(profileUrl.href)}">${escape(renterName)}</a>` : escape(renterName)}</p>` : ""}
     ${eventSchedule(event)}
     ${venuePhoto(event)}
     ${event.notes ? `<p>${escape(event.notes)}</p>` : ""}
@@ -1515,13 +1523,15 @@ function handleClick(event) {
     if (button.dataset.membership !== "accept") return;
     user.applicationRejected = false;
     user.status = "active";
-    if (user.status === "active") {
-      user.joined = dateKey(new Date());
-      user.expires = dateKey(addDays(new Date(), 365));
-    }
+    user.approvedAt = dateKey(new Date());
+    // Approval grants platform access, not a paid membership term.
+    user.membershipPaid = false;
+    user.joined = "";
+    user.expires = "";
+    user.membershipRenewedAt = "";
     dialog.close();
     render();
-    toast(user.status === "active" ? "Membership accepted." : "Application rejected.");
+    toast("Application accepted. Account access enabled.");
     return;
   }
   if (button.dataset.confirmRejection && can("applications")) {
@@ -1571,7 +1581,6 @@ function handleClick(event) {
     user.type = "member";
     user.pilot ??= "";
     user.dob ??= "";
-    user.expires ||= dateKey(addDays(new Date(), 365));
     dialog.close();
     render();
     return;
@@ -1589,10 +1598,6 @@ function handleClick(event) {
     }
     user.status = "active";
     user.applicationRejected = false;
-    if (user.type === "member") {
-      user.joined ||= dateKey(new Date());
-      user.expires ||= dateKey(addDays(new Date(), 365));
-    }
     render();
     return;
   }

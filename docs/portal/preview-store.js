@@ -23,6 +23,16 @@ function normalizeGuests(state) {
 }
 
 function normalizeAccounts(state, seed) {
+  if (!state.explicitPaymentRecordsVersion) {
+    for (const user of state.users) {
+      const sample = seed.users.find((entry) => entry.id === user.id);
+      if (user.membershipPaid === undefined && sample?.membershipPaid !== undefined) {
+        user.membershipPaid = sample.membershipPaid;
+      }
+    }
+    state.explicitPaymentRecordsVersion = 1;
+  }
+
   if (!state.overviewDatesVersion) {
     for (const user of state.users) {
       const sample = seed.users.find((entry) => entry.id === user.id);

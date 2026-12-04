@@ -40,7 +40,8 @@
         "rentalBookings": true
       },
       "lastLoginAt": "2026-12-02T18:32:00Z",
-      "membershipRenewedAt": "2026-11-15"
+      "membershipRenewedAt": "2026-11-15",
+      "membershipPaid": true
     },
     {
       "companyName": "KwadsRUs",
@@ -128,7 +129,8 @@
         "rentalBookings": false
       },
       "lastLoginAt": "2026-10-21T02:47:00Z",
-      "membershipRenewedAt": "2025-04-12"
+      "membershipRenewedAt": "2025-04-12",
+      "membershipPaid": false
     },
     {
       "companyName": "",
@@ -166,7 +168,8 @@
       "permissions": {
         "rentalBookings": false
       },
-      "lastLoginAt": null
+      "lastLoginAt": null,
+      "membershipPaid": false
     },
     {
       "companyName": "CanDrone",
@@ -251,7 +254,8 @@
       },
       "lastLoginAt": "2026-11-30T04:24:00Z",
       "waiverSignedAt": "2026-11-20",
-      "membershipRenewedAt": "2026-11-15"
+      "membershipRenewedAt": "2026-11-15",
+      "membershipPaid": true
     },
     {
       "companyName": "",
@@ -294,7 +298,8 @@
       },
       "lastLoginAt": "2026-12-02T16:05:00Z",
       "waiverSignedAt": "2026-11-20",
-      "membershipRenewedAt": "2026-11-15"
+      "membershipRenewedAt": "2026-11-15",
+      "membershipPaid": true
     }
   ]
 }

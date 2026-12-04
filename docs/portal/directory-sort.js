@@ -1,14 +1,8 @@
 import { hasPermission } from "./permissions.js";
-import { dateKey } from "./dates.js";
 
+// A payment record is independent of account access and membership expiry.
 export function membershipPaid(user) {
-  return (
-    hasPermission(user, "membershipFeeWaived") ||
-    (user.membershipPaid ??
-      (["member", "admin"].includes(user.role) &&
-        user.status === "active" &&
-        user.expires >= dateKey(new Date())))
-  );
+  return hasPermission(user, "membershipFeeWaived") || user.membershipPaid === true;
 }
 
 function sortValue(user, key) {
@@ -25,7 +19,7 @@ function sortValue(user, key) {
         ? Number(Boolean(user.rpas?.type && user.rpas?.issueDate && user.rpas?.accountNumber))
         : null;
     case "waiver":
-      return Number(Boolean(user.waiver));
+      return hasPermission(user, "waiverRequired") ? Number(Boolean(user.waiver)) : null;
     case "membership":
       return ["member", "admin"].includes(user.role) || hasPermission(user, "membershipFeeWaived")
         ? Number(membershipPaid(user))
