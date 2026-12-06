@@ -142,10 +142,27 @@ function loadStandings(section) {
         columns = [rankLabel, "Pilot", ...timeLabels];
       }
 
+      const sortHeadings = new Map();
       headings.replaceChildren(
         ...columns.map((label) => {
           const heading = document.createElement("th");
           heading.scope = "col";
+          if (!item.year && (label === "Elo" || label === "Points")) {
+            const key = label.toLowerCase();
+            const sortButton = document.createElement("button");
+            sortButton.type = "button";
+            sortButton.className = "standings-sort";
+            sortButton.textContent = label;
+            sortButton.setAttribute("aria-label", `Sort by ${label}, highest first`);
+            const arrow = document.createElement("span");
+            arrow.textContent = "↓";
+            arrow.setAttribute("aria-hidden", "true");
+            sortButton.append(arrow);
+            sortHeadings.set(key, heading);
+            sortButton.addEventListener("click", () => sortRows(key));
+            heading.append(sortButton);
+            return heading;
+          }
           if (["Global rank", "Canada Rank"].includes(label)) {
             heading.classList.add("qualifier-time-heading");
             heading.dataset.mobileLabel = "Rank";
@@ -172,57 +189,76 @@ function loadStandings(section) {
           return heading;
         })
       );
-      body.replaceChildren(
-        ...data.pilots.map((pilot) => {
-          let values = [pilot.races, pilot.elo, pilot.points];
+      const rows = data.pilots.map((pilot) => {
+        let values = [pilot.races, pilot.elo, pilot.points];
 
-          if (zipper) {
-            // The export can list Spring or Summer first for an individual pilot.
-            values = ["Summer", "Spring"].map((track) => {
-              const season = item.year + track;
-              let score = null;
+        if (zipper) {
+          // The export can list Spring or Summer first for an individual pilot.
+          values = ["Summer", "Spring"].map((track) => {
+            const season = item.year + track;
+            let score = null;
 
-              if (pilot.season1 === season) {
-                score = pilot.season1Score;
-              } else if (pilot.season2 === season) {
-                score = pilot.season2Score;
-              }
-
-              return formatQualifyingTime(score);
-            });
-          } else if (item.year) {
-            const score = item.ctt ? pilot.fastest3Laps : pilot.season1Score;
-            values = [formatQualifyingTime(score)];
-          }
-
-          const row = standingRow(pilot, values);
-
-          // Changes are baked into the snapshot when the active series is refreshed.
-          if (item.id === 1054) {
-            row.cells[0].classList.add("standings-value-with-change");
-            row.cells[row.cells.length - 1].classList.add("standings-value-with-change");
-            const movement = pilot.positionChange || 0;
-            const pointsEarned = pilot.pointsChange || 0;
-            if (movement) {
-              const change = document.createElement("span");
-              change.className = "standings-change " + (movement > 0 ? "is-up" : "is-down");
-              change.textContent = `${movement > 0 ? "↑" : "↓"} ${Math.abs(movement)}`;
-              change.setAttribute("aria-label", `${Math.abs(movement)} places ${movement > 0 ? "up" : "down"}`);
-              row.cells[0].append(change);
+            if (pilot.season1 === season) {
+              score = pilot.season1Score;
+            } else if (pilot.season2 === season) {
+              score = pilot.season2Score;
             }
 
-            if (pointsEarned > 0) {
-              const pointsChange = document.createElement("span");
-              pointsChange.className = "standings-change is-points";
-              pointsChange.textContent = `+${pointsEarned}`;
-              pointsChange.setAttribute("aria-label", `${pointsEarned} points earned`);
-              row.cells[row.cells.length - 1].append(pointsChange);
-            }
+            return formatQualifyingTime(score);
+          });
+        } else if (item.year) {
+          const score = item.ctt ? pilot.fastest3Laps : pilot.season1Score;
+          values = [formatQualifyingTime(score)];
+        }
+
+        const row = standingRow(pilot, values);
+
+        // Changes are baked into the snapshot when the active series is refreshed.
+        if (item.id === 1054) {
+          row.cells[0].classList.add("standings-value-with-change");
+          row.cells[row.cells.length - 1].classList.add("standings-value-with-change");
+          const movement = pilot.positionChange || 0;
+          const pointsEarned = pilot.pointsChange || 0;
+          if (movement) {
+            const change = document.createElement("span");
+            change.className = "standings-change " + (movement > 0 ? "is-up" : "is-down");
+            change.textContent = `${movement > 0 ? "↑" : "↓"} ${Math.abs(movement)}`;
+            change.setAttribute("aria-label", `${Math.abs(movement)} places ${movement > 0 ? "up" : "down"}`);
+            row.cells[0].append(change);
           }
 
-          return row;
-        })
-      );
+          if (pointsEarned > 0) {
+            const pointsChange = document.createElement("span");
+            pointsChange.className = "standings-change is-points";
+            pointsChange.textContent = `+${pointsEarned}`;
+            pointsChange.setAttribute("aria-label", `${pointsEarned} points earned`);
+            row.cells[row.cells.length - 1].append(pointsChange);
+          }
+        }
+
+        return { pilot, row };
+      });
+
+      function sortRows(key) {
+        for (const [column, heading] of sortHeadings) {
+          if (column === key) {
+            heading.setAttribute("aria-sort", "descending");
+          } else {
+            heading.removeAttribute("aria-sort");
+          }
+        }
+        const sorted = [...rows].sort((a, b) =>
+          (b.pilot[key] ?? -Infinity) - (a.pilot[key] ?? -Infinity) ||
+          a.pilot.position - b.pilot.position
+        );
+        body.replaceChildren(...sorted.map(({ row }) => row));
+      }
+
+      if (sortHeadings.size) {
+        sortRows("points");
+      } else {
+        body.replaceChildren(...rows.map(({ row }) => row));
+      }
       table.querySelector("table").setAttribute("aria-label", item.name + " leaderboard");
       table.hidden = data.pilots.length === 0;
       status.classList.toggle("standings-empty", data.pilots.length === 0);

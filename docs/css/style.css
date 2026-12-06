@@ -1287,6 +1287,31 @@ footer {
   white-space: nowrap
 }
 
+.standings-sort {
+  align-items: center;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  gap: 3px;
+  padding: 4px 0
+}
+
+.standings-sort:hover {
+  text-decoration: underline
+}
+
+.standings-sort span {
+  font-size: .75em;
+  opacity: .45
+}
+
+th[aria-sort="descending"] .standings-sort span {
+  opacity: 1
+}
+
 .standings-table.qualifier-table tr > :nth-child(n+3) {
   width: 180px
 }
@@ -1442,6 +1467,10 @@ footer {
   .standings-table:has(.standings-value-with-change) tr > :last-child {
     width: 78px;
     padding-inline: 4px 30px
+  }
+
+  .standings-table:has(.standings-value-with-change) thead tr > :last-child {
+    padding-inline: 4px
   }
 
   .standings-table:not(.qualifier-table) tr > :nth-child(3) {
