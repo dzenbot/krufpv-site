@@ -2,16 +2,6 @@
   "source": "MultiGP race/list API",
   "events": [
     {
-      "id": "32746",
-      "name": "200G MAX Series #47",
-      "startDate": "2026-12-05 12:00 pm",
-      "location": "Cotonfield Dog Center",
-      "cityRegion": "Abbotsford, BC",
-      "mainImageFileName": "https://multigp-storage-new.s3.us-east-2.amazonaws.com/race/32746/mainImage-303.png",
-      "chapterImageFileName": "https://multigp-storage-new.s3.us-east-2.amazonaws.com/chapter/1453/mainImage-717.png",
-      "url": "https://www.multigp.com/races/view/?race=32746"
-    },
-    {
       "id": "32747",
       "name": "200G MAX Series #48",
       "startDate": "2026-12-26 12:00 pm",
@@ -84,6 +74,16 @@
   ],
   "recentEvents": [
     {
+      "id": "32746",
+      "name": "200G MAX Series #47",
+      "startDate": "2026-12-05 12:00 pm",
+      "location": "Cotonfield Dog Center",
+      "cityRegion": "Abbotsford, BC",
+      "mainImageFileName": "https://multigp-storage-new.s3.us-east-2.amazonaws.com/race/32746/mainImage-303.png",
+      "chapterImageFileName": "https://multigp-storage-new.s3.us-east-2.amazonaws.com/chapter/1453/mainImage-717.png",
+      "url": "https://www.multigp.com/races/view/?race=32746"
+    },
+    {
       "id": "32744",
       "name": "200G MAX Series #46",
       "startDate": "2026-11-14 12:00 pm",
@@ -122,16 +122,6 @@
       "mainImageFileName": null,
       "chapterImageFileName": "https://multigp-storage-new.s3.us-east-2.amazonaws.com/chapter/1453/mainImage-717.png",
       "url": "https://www.multigp.com/races/view/?race=33029"
-    },
-    {
-      "id": "32743",
-      "name": "200G MAX Series #44",
-      "startDate": "2026-09-26 12:00 pm",
-      "location": "Cotonfield Dog Center",
-      "cityRegion": "Abbotsford, BC",
-      "mainImageFileName": "https://multigp-storage-new.s3.us-east-2.amazonaws.com/race/32743/mainImage-967.png",
-      "chapterImageFileName": "https://multigp-storage-new.s3.us-east-2.amazonaws.com/chapter/1453/mainImage-717.png",
-      "url": "https://www.multigp.com/races/view/?race=32743"
     }
   ]
 }
