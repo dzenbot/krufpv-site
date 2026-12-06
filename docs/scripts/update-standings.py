@@ -41,9 +41,6 @@ def refresh(series_id, destination, archive=False, baseline=False):
     previous = None
     if path.exists() and not baseline:
         previous = json.loads(path.read_text())
-        if previous["completedRaces"] == completed:
-            print(f"Series {series_id}: no newly completed races")
-            return
     rows = [
         {
             "position": position,
@@ -56,8 +53,21 @@ def refresh(series_id, destination, archive=False, baseline=False):
         }
         for position, pilot in enumerate(pilots, 1)
     ]
+    if previous:
+        previous_rows = [
+            {key: value for key, value in pilot.items()
+             if key not in ("positionChange", "pointsChange")}
+            for pilot in previous["pilots"]
+        ]
+        if previous_rows == rows:
+            if previous["completedRaces"] == completed and previous["name"] == series["name"]:
+                print(f"Series {series_id}: standings unchanged")
+                return
+            # A race status change alone should retain the last standings deltas.
+            rows = previous["pilots"]
+
     # A baseline deliberately has no deltas. New pilots have no previous rank.
-    if previous and series_id == 1054:
+    if previous and series_id == 1054 and rows != previous["pilots"]:
         def identity(pilot):
             return pilot.get("pilotId") or pilot["username"].casefold()
 
