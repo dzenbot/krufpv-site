@@ -8,7 +8,7 @@ from multigp_api import request, write_snapshot
 def main():
     archives = {
         path: json.loads(path.read_text())
-        for path in sorted((Path(__file__).resolve().parents[1] / "data").glob("gq-*.json"))
+        for path in sorted((Path(__file__).resolve().parents[2] / "docs" / "data").glob("gq-*.json"))
     }
     pilot_ids = {
         str(pilot["pilotId"])

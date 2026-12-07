@@ -31,7 +31,7 @@ def main():
                 "homeChapterId": "1453",
                 "chapterName": "KwadsRUs",
             })
-        destination = Path(__file__).resolve().parents[1] / "data" / f"ctt-{year}.json"
+        destination = Path(__file__).resolve().parents[2] / "docs" / "data" / f"ctt-{year}.json"
         snapshots.append((destination, {
             "seriesId": series_id, "year": year, "name": series["name"],
             "source": f"MultiGP series/view?id={series_id} API", "pilots": pilots,

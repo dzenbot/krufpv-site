@@ -30,7 +30,7 @@ def main():
             }
             for pilot in results if pilot.get("chapterName") == "KwadsRUs"
         ]
-        write_snapshot(Path(__file__).resolve().parents[1] / "data" / f"gq-{year}.json", {
+        write_snapshot(Path(__file__).resolve().parents[2] / "docs" / "data" / f"gq-{year}.json", {
             "year": year, "source": url, "pilots": pilots,
         })
         print(f"{year}: {len(pilots)} KwadsRUs pilots")
