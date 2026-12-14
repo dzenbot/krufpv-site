@@ -2,6 +2,16 @@
   "source": "MultiGP race/list API",
   "events": [
     {
+      "id": "33343",
+      "name": "MCS - Track #4 Grand Theft Gelato",
+      "startDate": "2026-12-19 11:00 am",
+      "location": "Draganfly Warehouse",
+      "cityRegion": "Burnaby, BC",
+      "mainImageFileName": "https://multigp-storage-new.s3.us-east-2.amazonaws.com/race/33343/mainImage-934.png",
+      "chapterImageFileName": "https://multigp-storage-new.s3.us-east-2.amazonaws.com/chapter/1453/mainImage-717.png",
+      "url": "https://www.multigp.com/races/view/?race=33343"
+    },
+    {
       "id": "32747",
       "name": "200G MAX Series #48",
       "startDate": "2026-12-26 12:00 pm",
@@ -50,26 +60,6 @@
       "mainImageFileName": "https://multigp-storage-new.s3.us-east-2.amazonaws.com/race/33231/mainImage-643.png",
       "chapterImageFileName": "https://multigp-storage-new.s3.us-east-2.amazonaws.com/chapter/1453/mainImage-717.png",
       "url": "https://www.multigp.com/races/view/?race=33231"
-    },
-    {
-      "id": "33230",
-      "name": "200G MAX Series #53",
-      "startDate": "2027-03-06 12:00 pm",
-      "location": "Cotonfield Dog Center",
-      "cityRegion": "Abbotsford, BC",
-      "mainImageFileName": "https://multigp-storage-new.s3.us-east-2.amazonaws.com/race/33230/mainImage-332.png",
-      "chapterImageFileName": "https://multigp-storage-new.s3.us-east-2.amazonaws.com/chapter/1453/mainImage-717.png",
-      "url": "https://www.multigp.com/races/view/?race=33230"
-    },
-    {
-      "id": "33229",
-      "name": "200G MAX Series #54",
-      "startDate": "2027-03-27 12:00 pm",
-      "location": "KRU Racing Club Field",
-      "cityRegion": "Pitt Meadows, BC",
-      "mainImageFileName": "https://multigp-storage-new.s3.us-east-2.amazonaws.com/race/33229/mainImage-233.png",
-      "chapterImageFileName": "https://multigp-storage-new.s3.us-east-2.amazonaws.com/chapter/1453/mainImage-717.png",
-      "url": "https://www.multigp.com/races/view/?race=33229"
     }
   ],
   "recentEvents": [
@@ -97,8 +87,8 @@
       "id": "33126",
       "name": "200G MAX Tryout @ Draganfly",
       "startDate": "2026-10-31 12:00 pm",
-      "location": null,
-      "cityRegion": "Pitt Meadows, BC",
+      "location": "Draganfly Warehouse",
+      "cityRegion": "Burnaby, BC",
       "mainImageFileName": null,
       "chapterImageFileName": "https://multigp-storage-new.s3.us-east-2.amazonaws.com/chapter/1453/mainImage-717.png",
       "url": "https://www.multigp.com/races/view/?race=33126"
