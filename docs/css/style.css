@@ -1127,6 +1127,7 @@ footer {
 }
 
 .standings-table tr > :not(:nth-child(2)) {
+  font-variant-numeric: tabular-nums;
   width: clamp(42px,9vw,110px)
 }
 
@@ -1212,7 +1213,7 @@ footer {
   transform: translateY(-50%)
 }
 
-.standings-table:has(.standings-value-with-change) tr > :last-child {
+.standings-table:not(.qualifier-table) tr > :last-child {
   width: 110px;
   padding-inline: 8px 36px
 }
@@ -1343,7 +1344,7 @@ th[aria-sort="descending"] .standings-sort span {
 
 @media(max-width:760px) {
   .standings-table:not(.qualifier-table) table {
-    min-width: 340px
+    min-width: 0
   }
 
   .standings-table:not(.qualifier-table) tr > :nth-child(n+3) {
@@ -1407,7 +1408,7 @@ th[aria-sort="descending"] .standings-sort span {
   display: flex;
   font: 700 clamp(30px,4vw,46px)/1.2 'Barlow Condensed';
   justify-content: center;
-  min-height: 260px;
+  min-height: 360px;
   padding: 32px 16px;
   text-align: center;
   text-transform: uppercase
@@ -1417,7 +1418,7 @@ th[aria-sort="descending"] .standings-sort span {
   align-items: center;
   display: flex;
   justify-content: center;
-  min-height: 260px;
+  min-height: 360px;
   padding: 32px 16px;
   text-align: center
 }
@@ -1459,17 +1460,17 @@ th[aria-sort="descending"] .standings-sort span {
 }
 
 @media(max-width:760px) {
-  .standings-table:has(.standings-value-with-change) tr > :first-child {
+  .standings-table:not(.qualifier-table) tr > :first-child {
     width: 72px;
     padding-inline: 4px
   }
 
-  .standings-table:has(.standings-value-with-change) tr > :last-child {
+  .standings-table:not(.qualifier-table) tr > :last-child {
     width: 78px;
     padding-inline: 4px 30px
   }
 
-  .standings-table:has(.standings-value-with-change) thead tr > :last-child {
+  .standings-table:not(.qualifier-table) thead tr > :last-child {
     padding-inline: 4px
   }
 

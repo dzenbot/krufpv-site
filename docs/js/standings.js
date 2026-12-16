@@ -1,6 +1,6 @@
 loadStandings(document.querySelector("#standings"));
 
-function loadStandings(section) {
+async function loadStandings(section) {
   const status = section.querySelector("#standings-status");
   const controls = section.querySelector(".standings-seasons:not(.standings-categories)");
   const categories = section.querySelector(".standings-categories");
@@ -25,62 +25,25 @@ function loadStandings(section) {
   window.addEventListener("resize", updateSourceLinkLayout);
   document.fonts?.ready.then(updateSourceLinkLayout);
 
-  const series = [
-    {
-      yearKey: "2027",
-      label: "2026-2027",
-      name: "200G MAX Series 2026-2027",
-      id: 1054,
-      file: "data/200g-2027.json"
-    },
-    {
-      yearKey: "2025",
-      label: "2024-2025",
-      name: "200G MAX Series 2024-2025",
-      id: 1013,
-      file: "data/200g-2025.json"
+  let competitions;
+  status.classList.add("standings-loading");
+  sourceLink.hidden = true;
+  section.setAttribute("aria-busy", "true");
+  try {
+    const response = await fetch("data/standings.json", { cache: "no-cache" });
+    if (!response.ok) throw new Error("Standings configuration unavailable");
+    ({ competitions } = await response.json());
+    if (!Array.isArray(competitions) || !competitions.length ||
+        competitions.some((category) => !category.items?.length)) {
+      throw new Error("Invalid standings configuration");
     }
-  ];
-  const qualifiers = [2026, 2025, 2024, 2023, 2022, 2020, 2019].map((year) => {
-    return {
-      label: String(year),
-      name: "MultiGP Global Qualifier " + year,
-      year,
-      file: "data/gq-" + year + ".json"
-    };
-  });
-  const timeTrials = [
-    {
-      label: "2026",
-      name: "2026 Canadian Time Trial",
-      id: 1020,
-      year: 2026,
-      ctt: true,
-      file: "data/ctt-2026.json"
-    },
-    {
-      label: "2025",
-      name: "2025 Canadian Time Trial",
-      id: 1016,
-      year: 2025,
-      ctt: true,
-      file: "data/ctt-2025.json"
-    },
-    {
-      label: "2023",
-      name: "2023 Canadian Time Trial",
-      year: 2023,
-      ctt: true,
-      file: "data/ctt-2023.json"
-    },
-    {
-      label: "2022",
-      name: "2022 Canadian Time Trial",
-      year: 2022,
-      ctt: true,
-      file: "data/ctt-2022.json"
-    }
-  ];
+  } catch {
+    status.classList.replace("standings-loading", "standings-empty");
+    status.textContent = "Results unavailable";
+    section.setAttribute("aria-busy", "false");
+    section.dispatchEvent(new Event("standings:ready"));
+    return;
+  }
   // Ignore responses from an earlier selection when filters change quickly.
   let selection = 0;
   let loadingMessageTimer;
@@ -104,15 +67,9 @@ function loadStandings(section) {
     }, 200);
     table.classList.toggle("qualifier-table", Boolean(item.year));
     const source = section.querySelector(".text-link");
-    source.hidden = Boolean(item.ctt && !item.id);
+    source.hidden = !item.leaderboardUrl;
+    source.href = item.leaderboardUrl || "#";
     updateSourceLinkLayout();
-    if (!item.year || item.ctt) {
-      source.href = "https://www.multigp.com/multigp-series/?seriesId=" + item.id;
-    } else if (item.year >= 2024) {
-      source.href = `https://www.multigp.com/${item.year}-global-qualifier-leaderboard/`;
-    } else {
-      source.href = `https://www.multigp.com/championships/${item.year}-multigp-series-global-qualifier-results/`;
-    }
 
     try {
       const response = await fetch(item.file, {
@@ -130,7 +87,7 @@ function loadStandings(section) {
       if (!Array.isArray(data.pilots)) {
         throw new Error("Invalid standings");
       }
-      const zipper = !item.ctt && (item.year === 2024 || item.year === 2025);
+      const zipper = Boolean(item.zipper);
       let columns = ["Rank", "Pilot", "Races", "Elo", "Points"];
 
       if (item.year) {
@@ -213,8 +170,8 @@ function loadStandings(section) {
 
         const row = standingRow(pilot, values);
 
-        // Changes are baked into the snapshot when the active series is refreshed.
-        if (item.id === 1054) {
+        // Every points leaderboard shares this layout; deltas are optional JSON fields.
+        if (!item.year) {
           row.cells[0].classList.add("standings-value-with-change");
           row.cells[row.cells.length - 1].classList.add("standings-value-with-change");
           const movement = pilot.positionChange || 0;
@@ -269,7 +226,10 @@ function loadStandings(section) {
       }
       window.clearTimeout(loadingMessageTimer);
       status.classList.remove("standings-loading");
-      status.textContent = "Standings are temporarily unavailable. See the series on MultiGP.";
+      table.hidden = true;
+      body.replaceChildren();
+      status.classList.add("standings-empty");
+      status.textContent = "Results unavailable";
     } finally {
       if (currentSelection === selection) {
         section.setAttribute("aria-busy", "false");
@@ -278,52 +238,12 @@ function loadStandings(section) {
     }
   }
 
-  const competitions = [
-    {
-      key: "200g",
-      mobileLabel: "200G Max",
-      label: "200G MAX Series",
-      items: series,
-      defaultIndex: 0
-    },
-    {
-      key: "ctt",
-      mobileLabel: "MultiGP CTT",
-      label: "Canadian Time Trial",
-      items: timeTrials
-    },
-    {
-      key: "gq",
-      mobileLabel: "MultiGP GQ",
-      label: "MultiGP Global Qualifier",
-      items: qualifiers
-    }
-  ];
-
-  const descriptions = {
-    "200g": [
-      "KwadsRUs' Micro class on custom tracks with MultiGP Micro gates (4×4 ft opening), ranked by race position points.",
-      "Any LiPo and propeller sizes. 200g max AUW."
-    ],
-    ctt: [
-      "Open-class time trials between Canadian chapters on a standardized track, ranked by fastest 3 consecutive laps.",
-      "KwadsRUs pilots shown with their national rank."
-    ],
-    gq: [
-      "Open-class time trials on the official MultiGP Global Qualifier track, ranked by fastest 3 consecutive laps.",
-      "KwadsRUs pilots shown with their global rank."
-    ]
-  };
-
   function showCompetition(category, season, updateUrl) {
-    if (category.key === "200g") {
-      const previousYearKeys = { "2028": "2027", "2026": "2025" };
-      season = previousYearKeys[season] ?? season;
-    }
+    season = category.seasonAliases?.[season] ?? season;
 
     const description = section.querySelector(".standings-description");
     description.replaceChildren(
-      ...descriptions[category.key].flatMap((line, index) =>
+      ...category.description.flatMap((line, index) =>
         index
           ? [document.createElement("br"), document.createTextNode(line)]
           : [document.createTextNode(line)]
@@ -334,7 +254,8 @@ function loadStandings(section) {
     }
     const selected =
       category.items.find((item) => (item.yearKey ?? item.label) === season) ??
-      category.items[category.defaultIndex ?? 0];
+      category.items.find((item) => (item.yearKey ?? item.label) === category.defaultSeason) ??
+      category.items[0];
     controls.replaceChildren(
       ...category.items.map((item) => {
         const choice = document.createElement("button");

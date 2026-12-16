@@ -1,0 +1,153 @@
+{
+  "competitions": [
+    {
+      "key": "200g",
+      "mobileLabel": "200G Max",
+      "label": "200G MAX Series",
+      "items": [
+        {
+          "yearKey": "2027",
+          "label": "2026-2027",
+          "name": "200G MAX Series 2026-2027",
+          "file": "data/200g-2027.json",
+          "leaderboardUrl": "https://www.multigp.com/multigp-series/?seriesId=1054"
+        },
+        {
+          "yearKey": "2025",
+          "label": "2024-2025",
+          "name": "200G MAX Series 2024-2025",
+          "file": "data/200g-2025.json",
+          "leaderboardUrl": "https://www.multigp.com/multigp-series/?seriesId=1013"
+        }
+      ],
+      "description": [
+        "KwadsRUs' Micro class on custom tracks with MultiGP Micro gates (4×4 ft opening), ranked by race position points.",
+        "Any LiPo and propeller sizes. 200g max AUW."
+      ],
+      "defaultSeason": "2027",
+      "seasonAliases": {
+        "2026": "2025",
+        "2028": "2027"
+      }
+    },
+    {
+      "key": "ctt",
+      "mobileLabel": "MultiGP CTT",
+      "label": "Canadian Time Trial",
+      "items": [
+        {
+          "label": "2027",
+          "name": "2027 Canadian Time Trial",
+          "year": 2027,
+          "ctt": true,
+          "file": "data/ctt-2027.json"
+        },
+        {
+          "label": "2026",
+          "name": "2026 Canadian Time Trial",
+          "year": 2026,
+          "ctt": true,
+          "file": "data/ctt-2026.json",
+          "leaderboardUrl": "https://www.multigp.com/multigp-series/?seriesId=1020"
+        },
+        {
+          "label": "2025",
+          "name": "2025 Canadian Time Trial",
+          "year": 2025,
+          "ctt": true,
+          "file": "data/ctt-2025.json",
+          "leaderboardUrl": "https://www.multigp.com/multigp-series/?seriesId=1016"
+        },
+        {
+          "label": "2023",
+          "name": "2023 Canadian Time Trial",
+          "year": 2023,
+          "ctt": true,
+          "file": "data/ctt-2023.json"
+        },
+        {
+          "label": "2022",
+          "name": "2022 Canadian Time Trial",
+          "year": 2022,
+          "ctt": true,
+          "file": "data/ctt-2022.json"
+        }
+      ],
+      "description": [
+        "Open-class time trials between Canadian chapters on a standardized track, ranked by fastest 3 consecutive laps.",
+        "KwadsRUs pilots shown with their national rank."
+      ],
+      "defaultSeason": "2026"
+    },
+    {
+      "key": "gq",
+      "mobileLabel": "MultiGP GQ",
+      "label": "MultiGP Global Qualifier",
+      "items": [
+        {
+          "label": "2027",
+          "name": "MultiGP Global Qualifier 2027",
+          "year": 2027,
+          "file": "data/gq-2027.json",
+          "leaderboardUrl": "https://www.multigp.com/2027-global-qualifier-leaderboard/"
+        },
+        {
+          "label": "2026",
+          "name": "MultiGP Global Qualifier 2026",
+          "year": 2026,
+          "file": "data/gq-2026.json",
+          "leaderboardUrl": "https://www.multigp.com/2026-global-qualifier-leaderboard/"
+        },
+        {
+          "label": "2025",
+          "name": "MultiGP Global Qualifier 2025",
+          "year": 2025,
+          "file": "data/gq-2025.json",
+          "leaderboardUrl": "https://www.multigp.com/2025-global-qualifier-leaderboard/",
+          "zipper": true
+        },
+        {
+          "label": "2024",
+          "name": "MultiGP Global Qualifier 2024",
+          "year": 2024,
+          "file": "data/gq-2024.json",
+          "leaderboardUrl": "https://www.multigp.com/2024-global-qualifier-leaderboard/",
+          "zipper": true
+        },
+        {
+          "label": "2023",
+          "name": "MultiGP Global Qualifier 2023",
+          "year": 2023,
+          "file": "data/gq-2023.json",
+          "leaderboardUrl": "https://www.multigp.com/championships/2023-multigp-series-global-qualifier-results/"
+        },
+        {
+          "label": "2022",
+          "name": "MultiGP Global Qualifier 2022",
+          "year": 2022,
+          "file": "data/gq-2022.json",
+          "leaderboardUrl": "https://www.multigp.com/championships/2022-multigp-series-global-qualifier-results/"
+        },
+        {
+          "label": "2020",
+          "name": "MultiGP Global Qualifier 2020",
+          "year": 2020,
+          "file": "data/gq-2020.json",
+          "leaderboardUrl": "https://www.multigp.com/championships/2020-multigp-series-global-qualifier-results/"
+        },
+        {
+          "label": "2019",
+          "name": "MultiGP Global Qualifier 2019",
+          "year": 2019,
+          "file": "data/gq-2019.json",
+          "leaderboardUrl": "https://www.multigp.com/championships/2019-multigp-series-global-qualifier-results/"
+        }
+      ],
+      "description": [
+        "Open-class time trials on the official MultiGP Global Qualifier track, ranked by fastest 3 consecutive laps.",
+        "KwadsRUs pilots shown with their global rank."
+      ],
+      "defaultSeason": "2026"
+    }
+  ]
+}
