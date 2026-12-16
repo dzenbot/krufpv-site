@@ -53,30 +53,36 @@ def refresh(series_id, destination, archive=False, baseline=False):
         }
         for position, pilot in enumerate(pilots, 1)
     ]
-    if previous:
-        previous_rows = [
-            {key: value for key, value in pilot.items()
-             if key not in ("positionChange", "pointsChange")}
-            for pilot in previous["pilots"]
-        ]
-        if previous_rows == rows:
-            if previous["completedRaces"] == completed and previous["name"] == series["name"]:
-                print(f"Series {series_id}: standings unchanged")
-                return
-            # A race status change alone should retain the last standings deltas.
-            rows = previous["pilots"]
-
-    # A baseline deliberately has no deltas. New pilots have no previous rank.
-    if previous and series_id == 1054 and rows != previous["pilots"]:
+    if previous and series_id == 1054:
         def identity(pilot):
             return pilot.get("pilotId") or pilot["username"].casefold()
 
         old_rows = {identity(pilot): pilot for pilot in previous["pilots"]}
+        result_fields = ("position", "races", "elo", "points")
+        # Profile edits should update the snapshot without replacing race deltas.
+        same_results = len(rows) == len(previous["pilots"]) and all(
+            identity(row) in old_rows and all(
+                row.get(key) == old_rows[identity(row)].get(key)
+                for key in result_fields
+            )
+            for row in rows
+        )
         for row in rows:
             old = old_rows.get(identity(row))
             if old:
-                row["positionChange"] = old["position"] - row["position"]
-                row["pointsChange"] = float(row["points"] or 0) - float(old["points"] or 0)
+                if same_results:
+                    for key in ("positionChange", "pointsChange"):
+                        if key in old:
+                            row[key] = old[key]
+                else:
+                    row["positionChange"] = old["position"] - row["position"]
+                    row["pointsChange"] = float(row["points"] or 0) - float(old["points"] or 0)
+
+    if previous and (previous["pilots"] == rows and
+                     previous["completedRaces"] == completed and
+                     previous["name"] == series["name"]):
+        print(f"Series {series_id}: standings unchanged")
+        return
 
     write_snapshot(destination, {
         "seriesId": series_id,
