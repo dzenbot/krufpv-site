@@ -64,6 +64,16 @@
   ],
   "recentEvents": [
     {
+      "id": "33352",
+      "name": "MCS - Track #4 Practice Sesh",
+      "startDate": "2026-12-16 06:00 pm",
+      "location": "KRU Indoor Arena",
+      "cityRegion": "Pitt Meadows, BC",
+      "mainImageFileName": null,
+      "chapterImageFileName": "https://multigp-storage-new.s3.us-east-2.amazonaws.com/chapter/1453/mainImage-717.png",
+      "url": "https://www.multigp.com/races/view/?race=33352"
+    },
+    {
       "id": "32746",
       "name": "200G MAX Series #47",
       "startDate": "2026-12-05 12:00 pm",
@@ -102,16 +112,6 @@
       "mainImageFileName": "https://multigp-storage-new.s3.us-east-2.amazonaws.com/race/32745/mainImage-15.png",
       "chapterImageFileName": "https://multigp-storage-new.s3.us-east-2.amazonaws.com/chapter/1453/mainImage-717.png",
       "url": "https://www.multigp.com/races/view/?race=32745"
-    },
-    {
-      "id": "33029",
-      "name": "200G MAX Open Practice",
-      "startDate": "2026-10-11 01:00 pm",
-      "location": "KRU Racing Club Field",
-      "cityRegion": "Pitt Meadows, BC",
-      "mainImageFileName": null,
-      "chapterImageFileName": "https://multigp-storage-new.s3.us-east-2.amazonaws.com/chapter/1453/mainImage-717.png",
-      "url": "https://www.multigp.com/races/view/?race=33029"
     }
   ]
 }
