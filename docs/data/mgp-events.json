@@ -2,16 +2,6 @@
   "source": "MultiGP race/list API",
   "events": [
     {
-      "id": "33343",
-      "name": "MCS - Track #4 Grand Theft Gelato",
-      "startDate": "2026-12-19 11:00 am",
-      "location": "Draganfly Warehouse",
-      "cityRegion": "Burnaby, BC",
-      "mainImageFileName": "https://multigp-storage-new.s3.us-east-2.amazonaws.com/race/33343/mainImage-934.png",
-      "chapterImageFileName": "https://multigp-storage-new.s3.us-east-2.amazonaws.com/chapter/1453/mainImage-717.png",
-      "url": "https://www.multigp.com/races/view/?race=33343"
-    },
-    {
       "id": "32747",
       "name": "200G MAX Series #48",
       "startDate": "2026-12-26 12:00 pm",
@@ -64,6 +54,16 @@
   ],
   "recentEvents": [
     {
+      "id": "33343",
+      "name": "MCS - Track #4 Grand Theft Gelato",
+      "startDate": "2026-12-19 12:00 pm",
+      "location": "Draganfly Warehouse",
+      "cityRegion": "Burnaby, BC",
+      "mainImageFileName": "https://multigp-storage-new.s3.us-east-2.amazonaws.com/race/33343/mainImage-934.png",
+      "chapterImageFileName": "https://multigp-storage-new.s3.us-east-2.amazonaws.com/chapter/1453/mainImage-717.png",
+      "url": "https://www.multigp.com/races/view/?race=33343"
+    },
+    {
       "id": "33352",
       "name": "MCS - Track #4 Practice Sesh",
       "startDate": "2026-12-16 06:00 pm",
@@ -102,16 +102,6 @@
       "mainImageFileName": null,
       "chapterImageFileName": "https://multigp-storage-new.s3.us-east-2.amazonaws.com/chapter/1453/mainImage-717.png",
       "url": "https://www.multigp.com/races/view/?race=33126"
-    },
-    {
-      "id": "32745",
-      "name": "200G MAX Series #45",
-      "startDate": "2026-10-24 12:00 pm",
-      "location": "Cotonfield Dog Center",
-      "cityRegion": "Abbotsford, BC",
-      "mainImageFileName": "https://multigp-storage-new.s3.us-east-2.amazonaws.com/race/32745/mainImage-15.png",
-      "chapterImageFileName": "https://multigp-storage-new.s3.us-east-2.amazonaws.com/chapter/1453/mainImage-717.png",
-      "url": "https://www.multigp.com/races/view/?race=32745"
     }
   ]
 }
