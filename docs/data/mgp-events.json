@@ -22,6 +22,16 @@
       "url": "https://www.multigp.com/races/view/?race=33233"
     },
     {
+      "id": "33366",
+      "name": "MCS - Track #5 Candy Cane Chicane",
+      "startDate": "2027-01-16 12:00 pm",
+      "location": "Draganfly Warehouse",
+      "cityRegion": "Burnaby, BC",
+      "mainImageFileName": null,
+      "chapterImageFileName": "https://multigp-storage-new.s3.us-east-2.amazonaws.com/chapter/1453/mainImage-717.png",
+      "url": "https://www.multigp.com/races/view/?race=33366"
+    },
+    {
       "id": "33232",
       "name": "200G MAX Series #50",
       "startDate": "2027-01-23 12:00 pm",
